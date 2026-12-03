@@ -596,7 +596,7 @@
       </div>
 
       <footer class="note">
-        Your transactions are stored in Firebase. Access is restricted through your authenticated account.
+        Your transactions are stored privately under your signed-in Google account.
       </footer>
     </div>
   </div>
@@ -682,16 +682,28 @@
     await signOut(auth);
   });
 
+  let activeUid = null;
   onAuthStateChanged(auth, user => {
-    // Clear legacy anonymous sessions created by the previous passcode version.
+    // Anonymous sessions from the previous version are not allowed.
     if (user && user.isAnonymous) { signOut(auth); return; }
     if (user) {
+      // Reload when the signed-in account changes so no previous account's
+      // in-memory data or Firestore listener can remain on screen.
+      if (activeUid && activeUid !== user.uid) {
+        window.location.reload();
+        return;
+      }
+      activeUid = user.uid;
       lockScreen.style.display = 'none';
       appEl.style.display = 'block';
-      startApp();
+      startApp(user);
     } else {
       appEl.style.display = 'none';
       lockScreen.style.display = 'grid';
+      if (activeUid) {
+        activeUid = null;
+        window.location.reload();
+      }
     }
   });
 
@@ -702,9 +714,14 @@
   const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>';
 
   let started = false;
-  function startApp() {
+  function startApp(user) {
     if (started) return;
     started = true;
+    if (!user || !user.uid || user.isAnonymous) {
+      throw new Error('A valid Google account is required to open Keep Track.');
+    }
+    // Every account gets a private subcollection keyed by its Firebase UID.
+    const userTransactionsRef = collection(db, 'users', user.uid, 'transactions');
 
     const fDate = document.getElementById('fDate');
     const fDesc = document.getElementById('fDesc');
@@ -779,7 +796,7 @@
       formMsg.className = '';
       formMsg.textContent = 'Saving...';
       try {
-        await addDoc(collection(db, 'transactions'), {
+        await addDoc(userTransactionsRef, {
           date, description: desc, spent, received,
           createdAt: serverTimestamp()
         });
@@ -823,6 +840,7 @@
         app: 'Keep Track',
         exportedAt: new Date().toISOString(),
         collection: 'transactions',
+        ownerUid: user.uid,
         recordCount: latestRows.length,
         transactions: latestRows.map(row => ({
           ...row,
@@ -924,7 +942,7 @@
           const chunk = validRecords.slice(i, i + 450);
           const batch = writeBatch(db);
           chunk.forEach(record => {
-            batch.set(doc(db, 'transactions', record.id), record.data);
+            batch.set(doc(db, 'users', user.uid, 'transactions', record.id), record.data);
           });
           await batch.commit();
           restoredCount += chunk.length;
@@ -1009,7 +1027,7 @@
       }
     });
 
-    const q = query(collection(db, 'transactions'), orderBy('date', 'desc'));
+    const q = query(userTransactionsRef, orderBy('date', 'desc'));
     const openMonths = new Set();
     let firstLoad = true;
     // Cache of the most recently rendered data, used to build the PDF export
@@ -1117,7 +1135,7 @@
             try {
               // Let the fade-out play before the row disappears via re-render.
               await new Promise(resolve => setTimeout(resolve, 220));
-              await deleteDoc(doc(db, 'transactions', id));
+              await deleteDoc(doc(db, 'users', user.uid, 'transactions', id));
             } catch (err) {
               alert('Could not delete: ' + err.message);
               btn.disabled = false;
