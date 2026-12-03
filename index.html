@@ -52,78 +52,50 @@
   }
 
   #lockScreen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    animation: fadeIn .4s var(--ease);
+    min-height: 100vh; position: relative; overflow: hidden; display: grid; place-items: center;
+    padding: 28px 18px; isolation: isolate; background:
+      radial-gradient(ellipse at 15% 15%, rgba(109,109,246,.22), transparent 42%),
+      radial-gradient(ellipse at 88% 82%, rgba(48,196,141,.13), transparent 38%), #090a12;
   }
-  .lock-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 44px 32px;
-    width: 100%;
-    max-width: 360px;
-    text-align: center;
-    animation: fadeInUp .5s var(--ease);
-  }
-  .lock-icon {
-    width: 42px;
-    height: 42px;
-    margin: 0 auto 22px;
-    color: var(--text-dim);
-  }
-  .lock-icon svg { width: 100%; height: 100%; }
-  .lock-card h1 {
-    font-size: 18px;
-    margin: 0 0 6px;
-    font-weight: 600;
-    letter-spacing: -.2px;
-  }
-  .lock-card p {
-    color: var(--text-dim);
-    font-size: 13px;
-    margin: 0 0 26px;
-  }
-  input {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03);
-    color: var(--text);
-    font-size: 15px;
-    outline: none;
-    transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
-  }
-  input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(109,109,246,0.18); }
-  button {
-    cursor: pointer;
-    border: none;
-    font-family: inherit;
-    font-weight: 600;
-    transition: transform .15s var(--ease), background-color .15s var(--ease), box-shadow .15s var(--ease), opacity .15s var(--ease);
-  }
-  button:active { transform: scale(.97); }
-  .btn-primary {
-    margin-top: 16px;
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 14.5px;
-    letter-spacing: .2px;
-  }
-  .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 6px 18px rgba(109,109,246,0.35); transform: translateY(-1px); }
-  #lockError {
-    color: var(--danger);
-    font-size: 13px;
-    margin-top: 14px;
-    min-height: 16px;
-  }
+  #lockScreen::before, #lockScreen::after { content:""; position:absolute; z-index:-1; border-radius:50%; filter:blur(2px); pointer-events:none; }
+  #lockScreen::before { width:390px;height:390px;left:-150px;top:-170px;border:1px solid rgba(150,150,255,.2);box-shadow:0 0 90px rgba(109,109,246,.13),inset 0 0 70px rgba(109,109,246,.08);animation:orbit 18s linear infinite; }
+  #lockScreen::after { width:520px;height:520px;right:-240px;bottom:-270px;border:1px solid rgba(48,196,141,.16);box-shadow:0 0 100px rgba(48,196,141,.08);animation:orbit 25s linear infinite reverse; }
+  @keyframes orbit { to { transform:rotate(360deg); } }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  @keyframes glow { 0%,100%{opacity:.45;transform:scale(.96)} 50%{opacity:.9;transform:scale(1.05)} }
+  @keyframes slideIn { from{opacity:0;transform:translateY(24px) scale(.98)} to{opacity:1;transform:translateY(0) scale(1)} }
+  .login-shell { width:min(100%, 440px); animation:slideIn .75s cubic-bezier(.16,.84,.44,1) both; }
+  .login-brand { display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:25px; }
+  .brand-mark { width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#8585ff,#5c5ce8);box-shadow:0 8px 30px rgba(109,109,246,.38);animation:float 5s ease-in-out infinite; }
+  .brand-mark svg { width:23px;height:23px; }
+  .brand-name { font-size:19px;font-weight:750;letter-spacing:-.6px; }
+  .login-card { position:relative;padding:38px 36px 30px;border:1px solid rgba(255,255,255,.13);border-radius:24px;background:linear-gradient(145deg,rgba(27,29,47,.94),rgba(14,16,27,.94));box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px); }
+  .login-card::before { content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(145,145,255,.55),transparent 38%,rgba(48,196,141,.25));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none; }
+  .login-eyebrow { display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(109,109,246,.12);color:#b8b8ff;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:17px; }
+  .login-eyebrow span { width:6px;height:6px;border-radius:50%;background:#8e8eff;box-shadow:0 0 12px #8e8eff;animation:glow 2s ease-in-out infinite; }
+  .login-card h1 { margin:0 0 9px;font-size:29px;letter-spacing:-1.1px;font-weight:720; }
+  .login-subtitle { margin:0 0 29px;color:#9b9daf;font-size:14px;line-height:1.6; }
+  .login-field { text-align:left;margin:0 0 17px; }
+  .login-field label { display:block;margin:0 0 8px;color:#c6c8d6;font-size:12px;font-weight:650;letter-spacing:.25px; }
+  .login-input-wrap { position:relative; }
+  .login-input { width:100%;height:50px;padding:0 15px 0 43px;border-radius:12px;border:1px solid rgba(255,255,255,.11);background:rgba(5,7,16,.55);color:#f5f5fb;font-size:14px;outline:none;transition:border .2s,box-shadow .2s,background .2s; }
+  .login-input:focus { border-color:#8585ff;background:rgba(5,7,16,.8);box-shadow:0 0 0 4px rgba(109,109,246,.15); }
+  .input-icon { position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#777b93;pointer-events:none; }
+  .password-toggle { position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;color:#8e91a6;padding:7px;border-radius:7px;font-size:11px; }
+  .password-toggle:hover { color:#fff;background:rgba(255,255,255,.06); }
+  .login-submit { width:100%;height:51px;margin-top:7px;border-radius:12px;color:#fff;font-size:14px;font-weight:700;letter-spacing:.2px;background:linear-gradient(100deg,#7777ff,#6262e8);box-shadow:0 9px 25px rgba(96,96,232,.25); }
+  .login-submit:hover { transform:translateY(-2px);box-shadow:0 13px 30px rgba(96,96,232,.38);filter:brightness(1.08); }
+  .login-submit:disabled { opacity:.65;cursor:wait;transform:none; }
+  .login-links { display:flex;justify-content:flex-end;margin-top:15px; }
+  .text-link { padding:4px 0;background:none;color:#aaaaff;font-size:12px;font-weight:600; }
+  .text-link:hover { color:#fff;text-decoration:underline; }
+  #lockError { min-height:18px;margin-top:13px;color:#ff858b;font-size:12px;line-height:1.5;text-align:center; }
+  .login-footnote { margin:21px 0 0;text-align:center;color:#666b80;font-size:11px;letter-spacing:.1px; }
+  .lock-card.shake { animation:shake .5s cubic-bezier(.36,.07,.19,.97) both; }
+  .topbar-actions { display:flex;align-items:center;gap:12px; }
+  .btn-logout { padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.035);color:var(--text-dim);font-size:12px; }
+  .btn-logout:hover { color:#fff;background:rgba(255,255,255,.08); }
+  @media(max-width:480px) { .login-card{padding:31px 23px 25px;border-radius:20px}.login-card h1{font-size:26px}.login-subtitle{margin-bottom:24px} }
 
   #app { display: none; min-height: 100vh; padding: 40px 20px 90px; }
   .wrap { max-width: 760px; margin: 0 auto; animation: fadeIn .45s var(--ease); }
@@ -305,6 +277,29 @@
   .empty-state .icon svg { width: 100%; height: 100%; }
   .empty-state div.msg { font-size: 13.5px; }
 
+  .topbar-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .data-menu-overlay {
+    position: fixed; inset: 0; z-index: 1000; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(0,0,0,.68); backdrop-filter: blur(6px);
+  }
+  .data-menu-overlay.open { display: flex; animation: fadeIn .18s ease-out; }
+  .data-menu {
+    width: 100%; max-width: 360px; padding: 24px; background: #17171d;
+    border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .data-menu-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .data-menu-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .data-menu-close {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--surface-hover); color: var(--text-dim); font-size: 20px;
+  }
+  .data-menu p { margin: 0 0 18px; color: var(--text-dim); font-size: 12.5px; line-height: 1.5; }
+  .data-menu-actions { display: grid; gap: 10px; }
+  .data-menu-actions .btn-pdf { justify-content: center; width: 100%; padding: 12px 14px; }
+  .data-menu-actions .btn-pdf.primary { background: var(--accent); border-color: var(--accent); color: white; }
+  .data-menu-actions .btn-pdf:disabled { opacity: .5; cursor: default; }
   footer.note {
     margin-top: 28px;
     text-align: center;
@@ -331,21 +326,77 @@
   @media (max-width: 380px) {
     .summary-grid { grid-template-columns: 1fr; }
   }
+
+  /* Minimal dark Google login — matched to the Keep Track dashboard */
+  #lockScreen {
+    min-height:100vh; padding:28px 20px; display:grid; place-items:center; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 16% 14%, rgba(109,109,246,.19), transparent 43%),
+      radial-gradient(ellipse at 88% 84%, rgba(48,196,141,.10), transparent 40%),
+      #090a12;
+    color:var(--text); isolation:isolate;
+  }
+  #lockScreen::before, #lockScreen::after {
+    content:""; position:absolute; z-index:-1; display:block; border-radius:50%; pointer-events:none;
+    filter:blur(1px); animation:softDrift 13s ease-in-out infinite alternate;
+  }
+  #lockScreen::before { width:440px;height:440px;top:-240px;left:-140px;border:1px solid rgba(145,145,255,.16);background:radial-gradient(circle,rgba(109,109,246,.14),rgba(109,109,246,0) 68%);box-shadow:0 0 90px rgba(109,109,246,.08); }
+  #lockScreen::after { width:520px;height:520px;right:-250px;bottom:-290px;border:1px solid rgba(48,196,141,.12);background:radial-gradient(circle,rgba(48,196,141,.10),rgba(48,196,141,0) 68%);animation-delay:-5s; }
+  @keyframes softDrift { from{transform:translate3d(0,0,0) scale(.94)} to{transform:translate3d(22px,-18px,0) scale(1.08)} }
+  .login-shell { width:min(100%,390px); animation:loginAppear .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes loginAppear { from{opacity:0;transform:translateY(18px) scale(.985)} to{opacity:1;transform:translateY(0) scale(1)} }
+  .login-brand { justify-content:center; gap:10px; margin-bottom:28px; }
+  .brand-mark { width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#7777ff,#5555d9);color:#fff;box-shadow:0 7px 24px rgba(109,109,246,.28);animation:brandFloat 4.5s ease-in-out infinite; }
+  .brand-mark svg { width:21px;height:21px; }
+  @keyframes brandFloat { 0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)} }
+  .brand-name { color:#f0f0f3;font-size:18px;font-weight:750;letter-spacing:-.65px; }
+  .login-card { position:relative;padding:38px 34px 27px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(145deg,rgba(27,29,47,.94),rgba(14,16,27,.96));box-shadow:0 24px 75px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.055);backdrop-filter:blur(16px);text-align:center; }
+  .login-card::before { content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(135deg,rgba(145,145,255,.42),transparent 42%,rgba(48,196,141,.18));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none; }
+  .login-eyebrow { margin-bottom:18px;padding:0;background:none;color:#9294aa;font-size:9px;letter-spacing:1.6px;font-weight:750; }
+  .login-eyebrow span { width:6px;height:6px;background:#8e8eff;box-shadow:0 0 0 4px rgba(142,142,255,.10),0 0 12px #8e8eff; }
+  .login-card h1 { margin:0 0 9px;color:#f0f0f3;font-size:28px;letter-spacing:-1.1px;font-weight:730; }
+  .login-subtitle { margin:0 auto 27px;max-width:280px;color:#9699ad;font-size:13px;line-height:1.65; }
+  .google-signin { width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;padding:0 18px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.055);color:#f0f0f3;font-size:13px;font-weight:650;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease; }
+  .google-signin svg { width:18px;height:18px;flex:0 0 auto; }
+  .google-signin:hover { transform:translateY(-2px);border-color:rgba(145,145,255,.45);background:rgba(255,255,255,.085);box-shadow:0 9px 24px rgba(0,0,0,.24),0 0 0 3px rgba(109,109,246,.08); }
+  .google-signin:active { transform:translateY(0); }
+  .google-signin:disabled { opacity:.7;cursor:wait;transform:none; }
+  .google-arrow { position:absolute;right:17px;color:#8588a0;font-size:18px;font-weight:400;transition:transform .2s ease; }
+  .google-signin:hover .google-arrow { transform:translateX(3px); }
+  .google-signin.is-loading svg { animation:googleSpin 1.3s linear infinite; }
+  @keyframes googleSpin { to{transform:rotate(360deg)} }
+  #lockError { min-height:18px;margin-top:14px;color:#ff858b;font-size:11.5px;line-height:1.5;text-align:center; }
+  .login-footnote { margin:18px 0 0;color:#777b91;font-size:10.5px;letter-spacing:.1px; }
+  .footnote-lock { display:inline-block;margin-right:4px;color:#8c90a8; }
+  .login-copyright { margin:22px 0 0;text-align:center;color:#686c80;font-size:11px;letter-spacing:.15px; }
+  @media(max-width:480px) { .login-card{padding:34px 24px 25px;border-radius:19px}.login-card h1{font-size:26px} }
+  @media(prefers-reduced-motion:reduce) { #lockScreen::before,#lockScreen::after,.brand-mark,.login-shell{animation:none!important} }
 </style>
 </head>
 <body>
 
-  <!-- Passcode gate -->
+  <!-- Minimal Google sign-in -->
   <div id="lockScreen">
-    <div class="lock-card">
-      <div class="lock-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <div class="login-shell">
+      <div class="login-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.8h14v14.4H5z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        </div>
+        <div class="brand-name">Keep Track</div>
       </div>
-      <h1>Keep Track</h1>
-      <p>Enter the shared passcode to continue</p>
-      <input type="password" id="passcodeInput" placeholder="Passcode" autocomplete="off" />
-      <button class="btn-primary" id="unlockBtn">Unlock</button>
-      <div id="lockError"></div>
+      <section class="login-card" aria-labelledby="loginTitle">
+        <div class="login-eyebrow"><span></span> YOUR PRIVATE WORKSPACE</div>
+        <h1 id="loginTitle">Good to see you.</h1>
+        <p class="login-subtitle">Sign in to pick up right where you left off.</p>
+        <button class="google-signin" id="googleSignInBtn" type="button">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.72 7.18l7.62 5.91c4.45-4.11 7.14-10.17 7.14-17.56z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Continue with Google</span>
+          <span class="google-arrow" aria-hidden="true">→</span>
+        </button>
+        <div id="lockError" role="alert" aria-live="polite"></div>
+        <p class="login-footnote"><span class="footnote-lock">⌑</span> Secure sign-in powered by Google</p>
+      </section>
+      <p class="login-copyright">A clearer view of where it all goes.</p>
     </div>
   </div>
 
@@ -354,7 +405,11 @@
     <div class="wrap">
       <header class="topbar">
         <h1>Keep Track</h1>
-        <div class="muted"><span class="status-dot"></span> <span id="connStatus">Connected</span></div>
+        <div class="topbar-actions">
+          <div class="muted"><span class="status-dot"></span> <span id="connStatus">Connected</span></div>
+          <button class="btn-pdf" id="dataMenuOpenBtn" type="button"><span>Data</span> <span aria-hidden="true">⌄</span></button>
+          <button class="btn-logout" id="logoutBtn" type="button">Sign out</button>
+        </div>
       </header>
 
       <div class="summary-grid">
@@ -419,9 +474,23 @@
       </div>
 
       <footer class="note">
-        Data is stored securely in Firebase and kept indefinitely (at least the last 3 months are always available).<br/>
-        Access is protected by a shared passcode. To change the passcode, edit the <code>APP_PASSCODE</code> constant in this file.
+        Your transactions are stored in Firebase. Access is restricted through your authenticated account.
       </footer>
+    </div>
+  </div>
+
+<div class="data-menu-overlay" id="dataMenuOverlay" role="dialog" aria-modal="true" aria-labelledby="dataMenuTitle">
+    <div class="data-menu">
+      <div class="data-menu-head">
+        <h2 id="dataMenuTitle">Manage your data</h2>
+        <button class="data-menu-close" id="dataMenuCloseBtn" type="button" aria-label="Close">×</button>
+      </div>
+      <p>Back up your transactions or restore them from a previously saved backup.</p>
+      <div class="data-menu-actions">
+        <button class="btn-pdf primary" id="backupJsonBtn" type="button">Back Up Data</button>
+        <button class="btn-pdf" id="restoreJsonBtn" type="button">Restore Data</button>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" hidden />
+      </div>
     </div>
   </div>
 
@@ -429,16 +498,10 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
-  import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp, writeBatch, Timestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
-  // ------------------------------------------------------------------
-  // Change this passcode any time -- it's the shared code your team
-  // uses to open the tracker. It is a simple convenience gate, not a
-  // full security boundary (see the note in the footer / handoff doc).
-  // ------------------------------------------------------------------
-  const APP_PASSCODE = "collect2026";
-
+  // Authentication is handled by Firebase; no password or shared passcode is stored in this file.
   const firebaseConfig = {
     apiKey: "AIzaSyB0uvrmeBf4JiXdHQIDN-w4jxvK7TBKM_Y",
     authDomain: "money-collection-tracker.firebaseapp.com",
@@ -448,43 +511,65 @@
     appId: "1:482368738834:web:1d9d4f79b923738805aacb"
   };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
+  const firebaseApp = initializeApp(firebaseConfig);
+  const auth = getAuth(firebaseApp);
+  const db = getFirestore(firebaseApp);
   const lockScreen = document.getElementById('lockScreen');
   const appEl = document.getElementById('app');
-  const passcodeInput = document.getElementById('passcodeInput');
-  const unlockBtn = document.getElementById('unlockBtn');
+  const googleSignInBtn = document.getElementById('googleSignInBtn');
   const lockError = document.getElementById('lockError');
-  const lockCard = document.querySelector('.lock-card');
+  const googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-  function tryUnlock() {
-    const val = passcodeInput.value.trim();
-    if (val === APP_PASSCODE) {
-      lockError.textContent = '';
-      signInAnonymously(auth).catch(err => {
-        lockError.textContent = 'Could not connect: ' + err.message;
-      });
-    } else {
-      lockError.textContent = 'Incorrect passcode. Try again.';
-      passcodeInput.value = '';
-      passcodeInput.focus();
-      lockCard.classList.remove('shake');
-      // Force reflow so the animation replays on consecutive wrong attempts
-      void lockCard.offsetWidth;
-      lockCard.classList.add('shake');
-      lockCard.addEventListener('animationend', () => lockCard.classList.remove('shake'), { once: true });
-    }
+  function friendlyGoogleError(error) {
+    const code = error && error.code;
+    if (code === 'auth/popup-closed-by-user') return 'Sign-in was cancelled. Please try again.';
+    if (code === 'auth/popup-blocked') return 'Your browser blocked the sign-in window. Please allow pop-ups and try again.';
+    if (code === 'auth/unauthorized-domain') return 'This website domain is not authorized in Firebase. Add it under Authentication → Settings → Authorized domains.';
+    if (code === 'auth/network-request-failed') return 'Connection problem. Check your internet and try again.';
+    if (code === 'auth/account-exists-with-different-credential') return 'An account already exists with this email using another sign-in method. Sign in with that method first.';
+    return 'We could not sign you in. Please try again.';
   }
-  unlockBtn.addEventListener('click', tryUnlock);
-  passcodeInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+
+  googleSignInBtn.addEventListener('click', async () => {
+    lockError.textContent = '';
+    lockError.style.color = '';
+    googleSignInBtn.disabled = true;
+    googleSignInBtn.classList.add('is-loading');
+    googleSignInBtn.querySelector('span:not(.google-arrow)').textContent = 'Connecting to Google…';
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (error) {
+      // Redirect is a fallback for browsers that block popups.
+      if (error && error.code === 'auth/popup-blocked') {
+        try { await signInWithRedirect(auth, googleProvider); return; }
+        catch (redirectError) { error = redirectError; }
+      }
+      lockError.textContent = friendlyGoogleError(error);
+      googleSignInBtn.disabled = false;
+      googleSignInBtn.classList.remove('is-loading');
+      googleSignInBtn.querySelector('span:not(.google-arrow)').textContent = 'Continue with Google';
+    }
+  });
+
+  getRedirectResult(auth).catch(error => {
+    lockError.textContent = friendlyGoogleError(error);
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await signOut(auth);
+  });
 
   onAuthStateChanged(auth, user => {
+    // Clear legacy anonymous sessions created by the previous passcode version.
+    if (user && user.isAnonymous) { signOut(auth); return; }
     if (user) {
       lockScreen.style.display = 'none';
       appEl.style.display = 'block';
       startApp();
+    } else {
+      appEl.style.display = 'none';
+      lockScreen.style.display = 'grid';
     }
   });
 
@@ -590,6 +675,153 @@
       }
     });
 
+    // Data tools popup, opened from the top-bar Data button.
+    const dataMenuOverlay = document.getElementById('dataMenuOverlay');
+    const dataMenuOpenBtn = document.getElementById('dataMenuOpenBtn');
+    const dataMenuCloseBtn = document.getElementById('dataMenuCloseBtn');
+    const closeDataMenu = () => dataMenuOverlay.classList.remove('open');
+    dataMenuOpenBtn.addEventListener('click', () => dataMenuOverlay.classList.add('open'));
+    dataMenuCloseBtn.addEventListener('click', closeDataMenu);
+    dataMenuOverlay.addEventListener('click', event => {
+      if (event.target === dataMenuOverlay) closeDataMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeDataMenu();
+    });
+
+    // Keep the latest Firestore records available for a complete local backup.
+    let latestRows = [];
+    const backupJsonBtn = document.getElementById('backupJsonBtn');
+    backupJsonBtn.addEventListener('click', () => {
+      if (!latestRows.length) {
+        alert('No transactions available to back up.');
+        return;
+      }
+      const backup = {
+        app: 'Keep Track',
+        exportedAt: new Date().toISOString(),
+        collection: 'transactions',
+        recordCount: latestRows.length,
+        transactions: latestRows.map(row => ({
+          ...row,
+          createdAt: row.createdAt && typeof row.createdAt.toDate === 'function'
+            ? row.createdAt.toDate().toISOString()
+            : row.createdAt ?? null
+        }))
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], {
+        type: 'application/json'
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'keep-track-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      closeDataMenu();
+    });
+
+    const restoreJsonBtn = document.getElementById('restoreJsonBtn');
+    const restoreFileInput = document.getElementById('restoreFileInput');
+
+    restoreJsonBtn.addEventListener('click', () => {
+      restoreFileInput.value = '';
+      restoreFileInput.click();
+    });
+
+    restoreFileInput.addEventListener('change', async () => {
+      const file = restoreFileInput.files && restoreFileInput.files[0];
+      if (!file) return;
+      closeDataMenu();
+
+      restoreJsonBtn.disabled = true;
+      const originalLabel = restoreJsonBtn.innerHTML;
+      restoreJsonBtn.textContent = 'Checking backup…';
+
+      try {
+        const text = await file.text();
+        const backup = JSON.parse(text);
+
+        if (
+          !backup ||
+          backup.app !== 'Keep Track' ||
+          backup.collection !== 'transactions' ||
+          !Array.isArray(backup.transactions)
+        ) {
+          throw new Error('This does not look like a valid Keep Track transactions backup.');
+        }
+
+        const records = backup.transactions;
+        if (records.length === 0) {
+          throw new Error('The selected backup contains no transactions.');
+        }
+
+        const validRecords = records.map((record, index) => {
+          if (
+            !record ||
+            typeof record.id !== 'string' ||
+            !record.id.trim() ||
+            typeof record.date !== 'string' ||
+            typeof record.description !== 'string' ||
+            !Number.isFinite(Number(record.spent)) ||
+            !Number.isFinite(Number(record.received))
+          ) {
+            throw new Error('Invalid transaction data at backup row ' + (index + 1) + '.');
+          }
+
+          const restored = {
+            date: record.date,
+            description: record.description,
+            spent: Number(record.spent),
+            received: Number(record.received)
+          };
+
+          if (record.createdAt) {
+            const createdAtDate = new Date(record.createdAt);
+            if (Number.isNaN(createdAtDate.getTime())) {
+              throw new Error('Invalid creation timestamp at backup row ' + (index + 1) + '.');
+            }
+            restored.createdAt = Timestamp.fromDate(createdAtDate);
+          }
+
+          return { id: record.id, data: restored };
+        });
+
+        const confirmed = confirm(
+          'Restore ' + validRecords.length + ' transaction(s) from this backup?\n\n' +
+          'This will add missing records and overwrite records with matching IDs. ' +
+          'It will NOT delete any existing transactions that are absent from the backup. ' +
+          'For safety, create a fresh backup before continuing.'
+        );
+        if (!confirmed) return;
+
+        let restoredCount = 0;
+        for (let i = 0; i < validRecords.length; i += 450) {
+          const chunk = validRecords.slice(i, i + 450);
+          const batch = writeBatch(db);
+          chunk.forEach(record => {
+            batch.set(doc(db, 'transactions', record.id), record.data);
+          });
+          await batch.commit();
+          restoredCount += chunk.length;
+          restoreJsonBtn.textContent = 'Restoring ' + restoredCount + '/' + validRecords.length + '…';
+        }
+
+        alert(
+          'Restore completed. ' + restoredCount +
+          ' transaction(s) were imported. Your existing records with different IDs were kept.'
+        );
+      } catch (err) {
+        alert('Could not restore backup: ' + err.message);
+      } finally {
+        restoreJsonBtn.disabled = false;
+        restoreJsonBtn.innerHTML = originalLabel;
+        restoreFileInput.value = '';
+      }
+    });
+
     const downloadPdfBtn = document.getElementById('downloadPdfBtn');
     downloadPdfBtn.addEventListener('click', () => {
       if (!latestSortedMonths.length || !latestGroups) {
@@ -667,6 +899,7 @@
       connStatus.textContent = 'Connected';
       const rows = [];
       snapshot.forEach(doc => rows.push({ id: doc.id, ...doc.data() }));
+      latestRows = rows;
 
       if (rows.length === 0) {
         monthsContainer.innerHTML = '<div class="empty-state"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/></svg></div><div class="msg">No transactions yet — add your first one above.</div></div>';
