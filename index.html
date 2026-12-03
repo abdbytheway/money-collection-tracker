@@ -174,23 +174,54 @@
   }
   .form-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
+    grid-template-columns: 1.05fr 1.25fr 1fr 1fr;
+    gap: 14px;
     align-items: end;
   }
+  .field { min-width: 0; }
   .field label {
     display: block;
     font-size: 12px;
     color: var(--text-dim);
-    margin-bottom: 6px;
+    margin-bottom: 7px;
+    font-weight: 500;
   }
-  .form-actions { margin-top: 16px; display: flex; justify-content: flex-end; }
+  /* Keep all transaction controls consistent with the dark dashboard. */
+  .field input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 9px;
+    outline: none;
+    background: #101117;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    color-scheme: dark;
+    transition: border-color .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  .field input::placeholder { color: #686b78; opacity: 1; }
+  .field input:hover { border-color: rgba(255,255,255,.2); }
+  .field input:focus {
+    border-color: rgba(109,109,246,.8);
+    background: #131522;
+    box-shadow: 0 0 0 3px rgba(109,109,246,.14);
+  }
+  .field input[type="date"] { padding-right: 9px; }
+  .form-actions { margin-top: 18px; display: flex; justify-content: flex-end; }
   .btn-add {
-    padding: 11px 24px;
+    min-height: 42px;
+    padding: 0 22px;
+    border: 1px solid rgba(48,196,141,.35);
     border-radius: 10px;
     background: var(--success);
     color: #08201a;
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background .18s var(--ease), box-shadow .18s var(--ease), transform .18s var(--ease);
   }
   .btn-add:hover { background: #29b07d; box-shadow: 0 6px 18px rgba(48,196,141,0.3); transform: translateY(-1px); }
   #formMsg { font-size: 13px; margin-top: 10px; min-height: 16px; transition: opacity .2s var(--ease); }
@@ -314,6 +345,9 @@
     font-size: 11px;
   }
 
+  @media (max-width: 700px) {
+    .form-grid { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 600px) {
     #app { padding: 28px 14px 70px; }
     header.topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -371,6 +405,94 @@
   .login-copyright { margin:22px 0 0;text-align:center;color:#686c80;font-size:11px;letter-spacing:.15px; }
   @media(max-width:480px) { .login-card{padding:34px 24px 25px;border-radius:19px}.login-card h1{font-size:26px} }
   @media(prefers-reduced-motion:reduce) { #lockScreen::before,#lockScreen::after,.brand-mark,.login-shell{animation:none!important} }
+
+  /* Reference-matched Add a transaction form */
+  #transactionPanel {
+    padding: 22px;
+    border-radius: 16px;
+    background: #141416;
+    border: 1px solid #303034;
+  }
+  #transactionPanel h2 {
+    margin: 0 0 17px;
+    font-size: 15px;
+    line-height: 1.25;
+    color: #f2f2f4;
+    font-weight: 650;
+  }
+  #transactionPanel .form-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+  #transactionPanel .field label {
+    margin-bottom: 7px;
+    color: #92929b;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  #transactionPanel .field input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #303035;
+    border-radius: 11px;
+    background: #1b1b1e;
+    color: #ededf0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color-scheme: dark;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.015);
+  }
+  #transactionPanel .field input::placeholder {
+    color: #77777f;
+    opacity: 1;
+  }
+  #transactionPanel .field input:hover {
+    border-color: #414148;
+    background: #1d1d20;
+  }
+  #transactionPanel .field input:focus {
+    outline: none;
+    border-color: #4b9d83;
+    background: #1c1c20;
+    box-shadow: 0 0 0 3px rgba(48,196,141,.10);
+  }
+  #transactionPanel .form-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  #transactionPanel .btn-add {
+    width: 150px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: #32c58e;
+    color: #09251c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+  }
+  #transactionPanel .btn-add:hover {
+    background: #39d19a;
+    box-shadow: 0 5px 15px rgba(50,197,142,.18);
+    transform: translateY(-1px);
+  }
+  #transactionPanel .btn-add:active { transform: translateY(0); }
+  @media (max-width: 900px) {
+    #transactionPanel .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    #transactionPanel { padding: 18px; }
+    #transactionPanel .form-grid { grid-template-columns: 1fr; gap: 13px; }
+    #transactionPanel .btn-add { width: 100%; }
+  }
+
 </style>
 </head>
 <body>
@@ -431,7 +553,7 @@
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel transaction-panel" id="transactionPanel">
         <h2>Add a transaction</h2>
         <div class="form-grid">
           <div class="field">
